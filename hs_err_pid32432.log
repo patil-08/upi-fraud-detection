@@ -1,0 +1,244 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 134217728 bytes. Error detail: G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3618), pid=32432, tid=32640
+#
+# JRE version:  (17.0.17+10) (build )
+# Java VM: OpenJDK 64-Bit Server VM (17.0.17+10, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Xmx128m org.apache.spark.launcher.Main org.apache.spark.deploy.SparkSubmit --conf spark.app.name=FraudDetection pyspark-shell
+
+Host: Intel(R) Core(TM) i5-6200U CPU @ 2.30GHz, 4 cores, 7G,  Windows 11 , 64 bit Build 26100 (10.0.26100.7920)
+Time: Thu Apr 16 02:17:08 2026 India Standard Time elapsed time: 0.405891 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000001e3e84c7ef0):  JavaThread "Unknown thread" [_thread_in_vm, id=32640, stack(0x000000414b200000,0x000000414b300000)]
+
+Stack: [0x000000414b200000,0x000000414b300000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x683fb9]
+V  [jvm.dll+0x83a1b5]
+V  [jvm.dll+0x83bc2e]
+V  [jvm.dll+0x83c2b3]
+V  [jvm.dll+0x248eff]
+V  [jvm.dll+0x680d79]
+V  [jvm.dll+0x675b7a]
+V  [jvm.dll+0x3091a7]
+V  [jvm.dll+0x310776]
+V  [jvm.dll+0x360bbe]
+V  [jvm.dll+0x360dfd]
+V  [jvm.dll+0x2e022c]
+V  [jvm.dll+0x2e1138]
+V  [jvm.dll+0x80c6cb]
+V  [jvm.dll+0x36e841]
+V  [jvm.dll+0x7eb2a5]
+V  [jvm.dll+0x3f444b]
+V  [jvm.dll+0x3f5f31]
+C  [jli.dll+0x52d0]
+C  [ucrtbase.dll+0x37b0]
+C  [KERNEL32.DLL+0x2e8d7]
+C  [ntdll.dll+0x8c48c]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ffeee547f58, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+
+Other Threads:
+  0x000001e3e84ed160 GCTaskThread "GC Thread#0" [stack: 0x000000414b300000,0x000000414b400000] [id=34208]
+  0x000001e3e84ef0b0 ConcurrentGCThread "G1 Main Marker" [stack: 0x000000414b400000,0x000000414b500000] [id=31428]
+  0x000001e3e84efad0 ConcurrentGCThread "G1 Conc#0" [stack: 0x000000414b500000,0x000000414b600000] [id=30792]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffeedd00d57]
+
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x000001e3e842e590] Heap_lock - owner thread: 0x000001e3e84c7ef0
+
+Heap address: 0x00000000f8000000, size: 128 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+<Empty>
+
+Heap:
+ garbage-first heap   total 0K, used 0K [0x00000000f8000000, 0x0000000100000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+
+[error occurred during error reporting (printing heap information), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ffeee0ed5c9]
+
+GC Heap History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.065 Loaded shared library C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff6737d0000 - 0x00007ff6737de000 	C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\java.exe
+0x00007fff79280000 - 0x00007fff794e7000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007fff78380000 - 0x00007fff78449000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007fff75d70000 - 0x00007fff76161000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007fff76170000 - 0x00007fff762bb000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007fff506f0000 - 0x00007fff5070e000 	C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\VCRUNTIME140.dll
+0x00007fff506d0000 - 0x00007fff506e8000 	C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\jli.dll
+0x00007fff778c0000 - 0x00007fff77a85000 	C:\WINDOWS\System32\USER32.dll
+0x00007fff76b30000 - 0x00007fff76b57000 	C:\WINDOWS\System32\win32u.dll
+0x00007fff77be0000 - 0x00007fff77c0b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007fff76b60000 - 0x00007fff76c8b000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007fff76d50000 - 0x00007fff76df3000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007fff63af0000 - 0x00007fff63d83000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8037_none_3e092faae333b53b\COMCTL32.dll
+0x00007fff78f30000 - 0x00007fff78fd9000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007fff78450000 - 0x00007fff78481000 	C:\WINDOWS\System32\IMM32.DLL
+0x000000005fec0000 - 0x000000005fecc000 	C:\Program Files (x86)\360\Total Security\safemon\SafeWrapper.dll
+0x00007fff784a0000 - 0x00007fff7855b000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007fff77a90000 - 0x00007fff77b37000 	C:\WINDOWS\System32\sechost.dll
+0x00007fff78d60000 - 0x00007fff78e78000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007fff2bad0000 - 0x00007fff2bb7c000 	C:\Program Files (x86)\360\Total Security\safemon\libzdtp64.dll
+0x00007fff77c10000 - 0x00007fff7836f000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007fff76e00000 - 0x00007fff76f6a000 	C:\WINDOWS\System32\wintypes.dll
+0x00007fff77020000 - 0x00007fff773a2000 	C:\WINDOWS\System32\combase.dll
+0x00007fff789f0000 - 0x00007fff78a57000 	C:\WINDOWS\System32\SHLWAPI.dll
+0x00007fff762c0000 - 0x00007fff76b24000 	C:\WINDOWS\System32\Windows.Storage.dll
+0x00007fff75440000 - 0x00007fff7544b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007fff67b20000 - 0x00007fff67b2c000 	C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\vcruntime140_1.dll
+0x00007fff37dc0000 - 0x00007fff37e4d000 	C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\msvcp140.dll
+0x00007ffeeda10000 - 0x00007ffeee67b000 	C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\server\jvm.dll
+0x00007fff78b60000 - 0x00007fff78bd4000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007fff759c0000 - 0x00007fff75a1e000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007fff6d4e0000 - 0x00007fff6d515000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007fff759a0000 - 0x00007fff759b4000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007fff74840000 - 0x00007fff7485b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007fff622f0000 - 0x00007fff622fa000 	C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\jimage.dll
+0x00007fff63eb0000 - 0x00007fff640f2000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007fff78a80000 - 0x00007fff78b57000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007fff620e0000 - 0x00007fff6211b000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007fff76f70000 - 0x00007fff77015000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007fff4e750000 - 0x00007fff4e775000 	C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\java.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8037_none_3e092faae333b53b;C:\Program Files (x86)\360\Total Security\safemon;C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\server
+
+VM Arguments:
+jvm_args: -Xmx128m 
+java_command: org.apache.spark.launcher.Main org.apache.spark.deploy.SparkSubmit --conf spark.app.name=FraudDetection pyspark-shell
+java_class_path (initial): C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\activation-1.1.1.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\aircompressor-0.21.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\algebra_2.12-2.0.1.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\annotations-17.0.0.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\antlr-runtime-3.5.2.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\antlr4-runtime-4.9.3.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\aopalliance-repackaged-2.6.1.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\arpack-3.0.3.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\arpack_combined_all-0.1.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\arrow-format-11.0.0.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\arrow-memory-core-11.0.0.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\arrow-memory-netty-11.0.0.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\arrow-vector-11.0.0.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\audience-annotations-0.5.0.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\avro-1.11.1.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\avro-ipc-1.11.1.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\avro-mapred-1.11.1.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\blas-3.0.3.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\bonecp-0.8.0.RELEASE.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\site-packages\pyspark\jars\breeze-macros_2.12-2.1.0.jar;C:\Users\lenovo\upi-fraud-detection\venv\lib\sit
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 3                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 1                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 4                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 134217728                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 134217728                                 {product} {command line}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5832780                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122912730                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122912730                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 134217728                              {manageable} {ergonomic}
+     bool UseCompressedClassPointers               = true                           {product lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot
+PATH=C:\Users\lenovo\upi-fraud-detection\venv\Scripts;C:\Program Files\PowerShell\7;C:\Users\lenovo\AppData\Local\Programs\Microsoft VS Code;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin;C:\Users\lenovo\Downloads\flutter_windows_3.29.3-stable\flutter\bin;C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Python 3.14;C:\Python314\Scripts;C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Python 3.14;C:\Program Files\PowerShell\7\;C:\Program Files\Docker\Docker\resources\bin;C:\Users\lenovo\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\lenovo\AppData\Local\Programs\Python\Python310\;C:\Users\lenovo\AppData\Local\Programs\Python\Python314\Scripts\;C:\Users\lenovo\AppData\Local\Programs\Python\Python314\;C:\Users\lenovo\AppData\Local\Programs\Python\Launcher\;C:\Users\lenovo\AppData\Local\Pub\Cache\bin;C:\Users\lenovo\AppData\Roaming\npm;C:\Users\lenovo\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\lenovo\Downloads\flutter_windows_3.29.3-stable\flutter\bin;C:\Windows\System32;C:\Windows;C:\Users\lenovo\Downloads\flutter_windows_3.29.3-stable\flutter\bin;C:\Program Files\Git\cmd;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin;C:\Program Files\nodejs;C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin;C:\Users\lenovo\AppData\Local\Android\Sdk\platform-tools;C:\Users\lenovo\AppData\Local\Programs\IntelliJ IDEA 2025.3.2\bin
+USERNAME=lenovo
+LANG=en_US.UTF-8
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 78 Stepping 3, GenuineIntel
+TMP=C:\Users\lenovo\AppData\Local\Temp
+TEMP=C:\Users\lenovo\AppData\Local\Temp
+
+
+
+Periodic native trim disabled
+
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.7920)
+OS uptime: 9 days 6:20 hours
+Hyper-V role detected
+
+CPU: total 4 (initial active 4) (2 cores per cpu, 2 threads per core) family 6 model 78 stepping 3 microcode 0xd6, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, fma, vzeroupper, clflush, clflushopt, hv
+Processor Information for all 4 processors :
+  Max Mhz: 2401, Current Mhz: 2401, Mhz Limit: 2401
+
+Memory: 4k page, system-wide physical 8075M (358M free)
+TotalPageFile size 32651M (AvailPageFile size 71M)
+current process WorkingSet (physical memory assigned to process): 14M, peak: 14M
+current process commit charge ("private bytes"): 52M, peak: 180M
+
+vm_info: OpenJDK 64-Bit Server VM (17.0.17+10) for windows-amd64 JRE (17.0.17+10), built on Oct 21 2025 23:25:32 by "admin" with unknown MS VC++:1942
+
+END.
